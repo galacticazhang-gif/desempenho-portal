@@ -2,6 +2,7 @@
 slug: exemplo-objetivos-trimestrais
 title_pt: "Definição de objetivos trimestrais"
 title_zh: "季度目标设定"
+title_en: "Setting quarterly goals"
 status: published
 roles:
   - supervisor
@@ -9,6 +10,7 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 effective_date: "2026-01-15"
 ---
 
@@ -47,3 +49,22 @@ Este exemplo não fixa salários, não cria uma sanção e não substitui qualqu
 ## 不包括什么
 
 本示例不规定薪酬，不设定处分，也不代替任何劳动规范。其中的数字和期限只是演示用的内部工作方式。
+
+:::en
+
+**Example.** Demonstration text for the portal. This is not Angolan labor law and it is not an official policy.
+
+## What this example is for
+
+This example describes how a supervisor or a local leader agrees a small set of goals with the team at the start of each quarter. It is a way to align priorities before the period's work begins.
+
+## How the example works
+
+1. The leader writes three to five goals. Each goal states the expected result, who is responsible, and how progress will be recognized.
+2. Before sharing the goals with the team, the leader reviews them with the senior leader. The conversation is for removing extra goals, not for adding hidden work.
+3. The team sees the goals in the first week of the quarter and can ask for a change of date or scope.
+4. Midway through the quarter there is a short check-in: what continues, what changes, and what is dropped.
+
+## What this example does not do
+
+This example does not set pay, create a penalty, or replace any labor rule. The numbers and dates are only a demonstration of an internal way of working.

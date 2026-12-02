@@ -3,27 +3,25 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDateTime, initials } from "@/lib/format";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 import type { CommentNode } from "@/lib/types";
 
 export function CommentSection({
   slug,
-  locale,
   dict,
   comments,
   canComment,
   commentError,
 }: {
   slug: string;
-  locale: Locale;
   dict: Dictionary;
   comments: CommentNode[];
   canComment: boolean;
   commentError: boolean;
 }) {
   return (
-    <section id="comentarios" className="mt-10 scroll-mt-32" aria-labelledby="comentarios-titulo">
-      <h2 id="comentarios-titulo" className="text-xl font-semibold">
+    <section id="comments" className="mt-10 scroll-mt-32" aria-labelledby="comments-title">
+      <h2 id="comments-title" className="text-xl font-semibold">
         {dict.comments.title}
       </h2>
       {commentError ? (
@@ -40,7 +38,7 @@ export function CommentSection({
         <ol className="mt-4 space-y-4">
           {comments.map((comment) => (
             <li key={comment.id} className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-              <CommentBody comment={comment} locale={locale} dict={dict} />
+              <CommentBody comment={comment} dict={dict} />
               {canComment ? (
                 <details className="mt-3">
                   <summary className="inline-flex min-h-10 cursor-pointer list-none items-center rounded-lg px-3 text-sm font-medium text-primary hover:bg-muted [&::-webkit-details-marker]:hidden">
@@ -63,7 +61,7 @@ export function CommentSection({
                 <ol className="mt-4 space-y-3 border-l border-border pl-4">
                   {comment.replies.map((reply) => (
                     <li key={reply.id} className="rounded-lg bg-muted/40 p-3">
-                      <CommentBody comment={reply} locale={locale} dict={dict} />
+                      <CommentBody comment={reply} dict={dict} />
                     </li>
                   ))}
                 </ol>
@@ -92,11 +90,9 @@ export function CommentSection({
 
 function CommentBody({
   comment,
-  locale,
   dict,
 }: {
   comment: CommentNode | CommentNode["replies"][number];
-  locale: Locale;
   dict: Dictionary;
 }) {
   const name = comment.authorName.trim() || dict.comments.anonymous;
@@ -111,7 +107,7 @@ function CommentBody({
         </span>
         <span className="font-medium">{name}</span>
         <time className="text-xs text-muted-foreground" dateTime={comment.createdAt}>
-          {formatDateTime(comment.createdAt, locale)}
+          {formatDateTime(comment.createdAt)}
         </time>
       </header>
       <p className="mt-2 text-sm leading-6 whitespace-pre-wrap">{comment.body}</p>
@@ -136,7 +132,7 @@ function CommentForm({
   placeholder: string;
   submitLabel: string;
 }) {
-  const fieldId = parentId ? `resposta-${parentId}` : "novo-comentario";
+  const fieldId = parentId ? `reply-${parentId}` : "new-comment";
   return (
     <form action={postComment} className="space-y-2">
       <input type="hidden" name="slug" value={slug} />

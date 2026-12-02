@@ -18,14 +18,17 @@ const frontmatterSchema = z.object({
   slug: z.string().regex(SLUG),
   title_pt: z.string().min(1).max(200),
   title_zh: z.string().max(200).optional().default(""),
+  title_en: z.string().max(200).optional().default(""),
   status: z.enum(STATUSES),
   roles: z.array(z.enum(TARGET_ROLES)).min(1),
   sample: z.boolean().optional().default(false),
   author_pt: z.string().max(120).optional().default(""),
   author_zh: z.string().max(120).optional().default(""),
+  author_en: z.string().max(120).optional().default(""),
   effective_date: z.string().regex(DATE).optional(),
   period_pt: z.string().max(120).optional(),
   period_zh: z.string().max(120).optional(),
+  period_en: z.string().max(120).optional(),
   period_date: z.string().regex(DATE).optional(),
 });
 
@@ -56,14 +59,34 @@ function trimString(value: unknown): unknown {
   return typeof value === "string" ? value.trim() : value;
 }
 
-function splitBody(body: string): { bodyPt: string; bodyZh: string } {
-  const match = /^:::zh[ \t]*$/m.exec(body);
-  if (!match || match.index === undefined) {
-    return { bodyPt: body.trim(), bodyZh: "" };
+function splitBody(body: string): { bodyPt: string; bodyZh: string; bodyEn: string } {
+  const markers: { lang: "zh" | "en"; index: number; length: number }[] = [];
+  for (const match of body.matchAll(/^:::(zh|en)[ \t]*$/gm)) {
+    if (match.index === undefined) continue;
+    markers.push({
+      lang: match[1] === "en" ? "en" : "zh",
+      index: match.index,
+      length: match[0].length,
+    });
   }
+  if (markers.length === 0) {
+    return { bodyPt: body.trim(), bodyZh: "", bodyEn: "" };
+  }
+
+  const sections = { bodyZh: "", bodyEn: "" };
+  for (let index = 0; index < markers.length; index += 1) {
+    const marker = markers[index];
+    const start = marker.index + marker.length;
+    const end = index + 1 < markers.length ? markers[index + 1].index : body.length;
+    const text = body.slice(start, end).trim();
+    if (marker.lang === "zh") sections.bodyZh = text;
+    else sections.bodyEn = text;
+  }
+
   return {
-    bodyPt: body.slice(0, match.index).trim(),
-    bodyZh: body.slice(match.index + match[0].length).trim(),
+    bodyPt: body.slice(0, markers[0].index).trim(),
+    bodyZh: sections.bodyZh,
+    bodyEn: sections.bodyEn,
   };
 }
 
@@ -95,10 +118,13 @@ export function parseContent(
     slug: trimString(data.slug),
     title_pt: trimString(data.title_pt),
     title_zh: trimString(data.title_zh),
+    title_en: trimString(data.title_en),
     author_pt: trimString(data.author_pt),
     author_zh: trimString(data.author_zh),
+    author_en: trimString(data.author_en),
     period_pt: trimString(data.period_pt),
     period_zh: trimString(data.period_zh),
+    period_en: trimString(data.period_en),
     status: trimString(data.status),
     sample: asBoolean(data.sample),
     effective_date: asDateString(data.effective_date),
@@ -118,14 +144,14 @@ export function parseContent(
     );
   }
 
-  const { bodyPt, bodyZh } = splitBody(parsed.content);
+  const { bodyPt, bodyZh, bodyEn } = splitBody(parsed.content);
   if (!bodyPt) {
     throw new ContentParseError(
       fileLabel,
       "Portuguese body is required before the :::zh marker",
     );
   }
-  if (bodyPt.length > 100_000 || bodyZh.length > 100_000) {
+  if (bodyPt.length > 100_000 || bodyZh.length > 100_000 || bodyEn.length > 100_000) {
     throw new ContentParseError(fileLabel, "Body exceeds 100000 characters");
   }
 
@@ -149,16 +175,20 @@ export function parseContent(
     kind: options.kind,
     titlePt: result.data.title_pt,
     titleZh: result.data.title_zh,
+    titleEn: result.data.title_en,
     bodyPt,
     bodyZh,
+    bodyEn,
     status: result.data.status,
     roles,
     sample: result.data.sample,
     authorPt: result.data.author_pt,
     authorZh: result.data.author_zh,
+    authorEn: result.data.author_en,
     effectiveDate: options.kind === "policy" ? (result.data.effective_date ?? null) : null,
     periodPt: options.kind === "performance" ? (result.data.period_pt ?? null) : null,
     periodZh: options.kind === "performance" ? (result.data.period_zh ?? null) : null,
+    periodEn: options.kind === "performance" ? (result.data.period_en ?? null) : null,
     periodDate: options.kind === "performance" ? (result.data.period_date ?? null) : null,
     sourceFile: fileLabel,
   };
@@ -171,19 +201,23 @@ export function parseContentFile(filePath: string, kind: DocumentKind): ParsedDo
 
 export function contentHash(doc: Omit<ParsedDocument, "sourceFile">): string {
   const payload = {
+    authorEn: doc.authorEn,
     authorPt: doc.authorPt,
     authorZh: doc.authorZh,
+    bodyEn: doc.bodyEn,
     bodyPt: doc.bodyPt,
     bodyZh: doc.bodyZh,
     effectiveDate: doc.effectiveDate ?? "",
     kind: doc.kind,
     periodDate: doc.periodDate ?? "",
+    periodEn: doc.periodEn ?? "",
     periodPt: doc.periodPt ?? "",
     periodZh: doc.periodZh ?? "",
     roles: [...doc.roles].sort(),
     sample: doc.sample,
     slug: doc.slug,
     status: doc.status,
+    titleEn: doc.titleEn,
     titlePt: doc.titlePt,
     titleZh: doc.titleZh,
   };

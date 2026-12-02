@@ -2,6 +2,7 @@
 slug: exemplo-resultados-2026-t1
 title_pt: "Resultados ilustrativos do 1.º trimestre de 2026"
 title_zh: "2026年第一季度示例业绩"
+title_en: "Illustrative results for the first quarter of 2026"
 status: published
 roles:
   - supervisor
@@ -10,8 +11,10 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 period_pt: "1.º trimestre de 2026"
 period_zh: "2026年第一季度"
+period_en: "First quarter of 2026"
 period_date: "2026-03-31"
 ---
 
@@ -44,3 +47,19 @@ O exemplo usa este trimestre para mostrar uma conclusão curta: o acompanhamento
 ## 高级领导从回顾中带走的结论
 
 本示例用这个季度说明一个短结论：跟进是有的，但有两项目标在后半段没有明确负责人。演示用的下一步是在下一季度的第一周指定负责人，而不是改写已经过去的记录。
+
+:::en
+
+**Example.** Fictional figures for demonstrating a results post. They are not real organization data and they are not an official report.
+
+## How to read the period
+
+In the example, local teams closed the quarter with most goals still traceable and with the coaching routine actually happening.
+
+- 18 of 20 quarterly goals had a written status note.
+- 42 coaching conversations were recorded between supervisors and leaders.
+- 3 goals were removed mid-period because they were no longer a priority, not because nobody wrote them down.
+
+## What the Senior Leader took from the review
+
+The example uses this quarter to show a short conclusion: follow-up happened, but two goals had no clear owner in the second half. The demonstration action is to name the owner in the first week of the next quarter, not to rewrite the past.

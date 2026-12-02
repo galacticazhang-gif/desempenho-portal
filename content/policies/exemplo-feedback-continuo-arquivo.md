@@ -2,6 +2,7 @@
 slug: exemplo-feedback-continuo-arquivo
 title_pt: "Notas de feedback contínuo (arquivo)"
 title_zh: "持续反馈备忘（归档）"
+title_en: "Continuous feedback notes (archived)"
 status: archived
 roles:
   - supervisor
@@ -11,6 +12,7 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 effective_date: "2025-06-01"
 ---
 
@@ -35,3 +37,15 @@ Fica no portal para se ver o estado arquivado e o histórico de um exemplo. Não
 ## 为什么归档
 
 它留在门户里，是为了看到归档状态和一条示例的沿革。不应再当作当前做法。查看者在已发布列表里看不到它。
+
+:::en
+
+**Example.** Archived item. It was an earlier demonstration practice and is no longer the reference. It is not Angolan labor law and it is not an official policy.
+
+## What it was
+
+This note asked for a written comment after every work conversation. In this demonstration, that practice was replaced by the review cycle and the coaching routine, which keep the record at agreed moments.
+
+## Why it is archived
+
+It stays in the portal so the archived state and the history of an example can be seen. It should not be followed as current practice. Readers do not see it on the published list.

@@ -1,8 +1,7 @@
 import { getDictionary } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
 
-export default async function Loading() {
-  const dict = getDictionary(await getLocale());
+export default function Loading() {
+  const dict = getDictionary();
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4" aria-busy="true" aria-live="polite">
       <p className="text-sm text-muted-foreground">{dict.loading}</p>

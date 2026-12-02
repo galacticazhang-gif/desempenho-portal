@@ -10,18 +10,16 @@ import {
 import { countByStatus, listDocuments } from "@/lib/documents";
 import { publishedCountLabel } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
 
 export const instant = false;
 
 export async function generateMetadata() {
-  const dict = getDictionary(await getLocale());
+  const dict = getDictionary();
   return { title: { absolute: `${dict.meta.home} · ${dict.appName}` } };
 }
 
 export default async function HomePage() {
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
+  const dict = getDictionary();
   const policies = listDocuments({
     kind: "policy",
     publishedOnly: true,
@@ -51,14 +49,14 @@ export default async function HomePage() {
           href="/policies"
           title={dict.kind.policyFull}
           description={dict.kind.policyBlurb}
-          count={publishedCountLabel(locale, "policy", policyCounts.published)}
+          count={publishedCountLabel("policy", policyCounts.published)}
           viewAll={dict.home.viewAll}
         />
         <ModuleCard
           href="/performance"
           title={dict.kind.performanceFull}
           description={dict.kind.performanceBlurb}
-          count={publishedCountLabel(locale, "performance", performanceCounts.published)}
+          count={publishedCountLabel("performance", performanceCounts.published)}
           viewAll={dict.home.viewAll}
         />
       </section>
@@ -67,7 +65,6 @@ export default async function HomePage() {
         href="/policies"
         viewAll={dict.home.viewAll}
         empty={dict.home.emptyRecent}
-        locale={locale}
         dict={dict}
         documents={policies}
       />
@@ -76,7 +73,6 @@ export default async function HomePage() {
         href="/performance"
         viewAll={dict.home.viewAll}
         empty={dict.home.emptyRecent}
-        locale={locale}
         dict={dict}
         documents={performance}
       />
@@ -118,7 +114,6 @@ function Recent({
   href,
   viewAll,
   empty,
-  locale,
   dict,
   documents,
 }: {
@@ -126,7 +121,6 @@ function Recent({
   href: string;
   viewAll: string;
   empty: string;
-  locale: Awaited<ReturnType<typeof getLocale>>;
   dict: ReturnType<typeof getDictionary>;
   documents: Awaited<ReturnType<typeof listDocuments>>;
 }) {
@@ -145,7 +139,7 @@ function Recent({
       ) : (
         <div className="grid gap-3">
           {documents.map((doc) => (
-            <DocumentCard key={doc.slug} doc={doc} locale={locale} dict={dict} />
+            <DocumentCard key={doc.slug} doc={doc} dict={dict} />
           ))}
         </div>
       )}

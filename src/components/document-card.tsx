@@ -1,33 +1,20 @@
 import Link from "next/link";
 import { RoleList, SampleBadge, StatusBadge } from "@/components/chips";
 import { documentPath } from "@/lib/domain";
-import {
-  commentCountLabel,
-  excerpt,
-  formatDateOnly,
-  formatMessage,
-} from "@/lib/format";
-import { pickText, type Dictionary, type Locale } from "@/lib/i18n";
+import { commentCountLabel, excerpt, formatDateOnly, formatMessage } from "@/lib/format";
+import { visibleTitle, type Dictionary } from "@/lib/i18n";
 import type { DocumentRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export function DocumentCard({
-  doc,
-  locale,
-  dict,
-}: {
-  doc: DocumentRecord;
-  locale: Locale;
-  dict: Dictionary;
-}) {
-  const title = pickText(locale, doc.titlePt, doc.titleZh);
-  const body = pickText(locale, doc.bodyPt, doc.bodyZh);
-  const period = pickText(locale, doc.periodPt ?? "", doc.periodZh ?? "");
+export function DocumentCard({ doc, dict }: { doc: DocumentRecord; dict: Dictionary }) {
+  const title = visibleTitle(doc.titleEn);
+  const body = doc.bodyEn.trim();
+  const period = (doc.periodEn ?? "").trim();
   const when =
     doc.kind === "policy" && doc.effectiveDate
-      ? `${dict.detail.effective}: ${formatDateOnly(doc.effectiveDate, locale)}`
-      : period.text
-        ? `${dict.detail.period}: ${period.text}`
+      ? `${dict.detail.effective}: ${formatDateOnly(doc.effectiveDate)}`
+      : period
+        ? `${dict.detail.period}: ${period}`
         : "";
 
   return (
@@ -48,19 +35,15 @@ export function DocumentCard({
             {formatMessage(dict.detail.version, { n: doc.version })}
           </span>
         </div>
-        <h2 className="doc-title mt-2 text-xl leading-snug font-semibold text-foreground">
-          {title.text}
-        </h2>
-        {body.text ? (
-          <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
-            {excerpt(body.text)}
-          </p>
+        <h2 className="doc-title mt-2 text-xl leading-snug font-semibold text-foreground">{title}</h2>
+        {body ? (
+          <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{excerpt(body)}</p>
         ) : null}
         <RoleList roles={doc.roles} dict={dict} />
         <p className="mt-3 text-xs text-muted-foreground">
           {when}
           {when ? " · " : null}
-          {commentCountLabel(locale, doc.commentCount)}
+          {commentCountLabel(doc.commentCount)}
         </p>
       </Link>
     </article>

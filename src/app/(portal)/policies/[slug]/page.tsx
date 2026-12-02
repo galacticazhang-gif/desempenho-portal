@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { DocumentDetailPage } from "@/components/document-detail-page";
 import { getDocument } from "@/lib/documents";
-import { getDictionary, pickText } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
+import { getDictionary, visibleTitle } from "@/lib/i18n";
 
 export const instant = false;
 
@@ -12,14 +11,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
+  const dict = getDictionary();
   const doc = getDocument(slug);
   if (!doc || doc.kind !== "policy" || doc.status !== "published") {
     return { title: dict.errors.notFoundTitle };
   }
   return {
-    title: { absolute: `${pickText(locale, doc.titlePt, doc.titleZh).text} · ${dict.appName}` },
+    title: { absolute: `${visibleTitle(doc.titleEn)} · ${dict.appName}` },
   };
 }
 
