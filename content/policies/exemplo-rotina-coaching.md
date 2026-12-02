@@ -2,6 +2,7 @@
 slug: exemplo-rotina-coaching
 title_pt: "Rotina de coaching"
 title_zh: "辅导常规"
+title_en: "Coaching routine"
 status: published
 roles:
   - supervisor
@@ -9,6 +10,7 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 effective_date: "2026-02-01"
 ---
 
@@ -47,3 +49,22 @@ Notas de coaching de exemplo não são um processo disciplinar. Se uma situaçã
 ## 边界
 
 示例中的辅导记录不是纪律程序。如果情况需要另一条路径，就离开这套常规，另行处理。
+
+:::en
+
+**Example.** Demonstration text for the portal. This is not Angolan labor law and it is not an official policy.
+
+## What this example is for
+
+Supervisors and Senior Leaders use this example to keep a short, regular conversation with each leader they support. The conversation is for unblocking work, not for repeating the weekly report.
+
+## Demonstration rhythm
+
+- One 30-minute conversation per person, every two weeks.
+- The person receiving coaching arrives with one topic: a stuck goal, a decision, or a request for support.
+- The person leading the conversation asks questions before offering their own reading. At the end, the next step and the date are written down.
+- Once a month, the Senior Leader looks at the pattern of these conversations: where follow-up is failing, not the detail of every note.
+
+## Limit
+
+Example coaching notes are not a disciplinary process. If a situation needs another path, it leaves this routine and is handled separately.

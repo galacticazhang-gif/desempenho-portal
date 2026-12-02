@@ -1,18 +1,9 @@
 import Link from "next/link";
-import { Suspense, type ReactNode } from "react";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import type { ReactNode } from "react";
 import { DesktopNav, MobileNav, type PortalNavItem } from "@/components/portal-nav";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/i18n";
 
-export function Shell({
-  locale,
-  dict,
-  children,
-}: {
-  locale: Locale;
-  dict: Dictionary;
-  children: ReactNode;
-}) {
+export function Shell({ dict, children }: { dict: Dictionary; children: ReactNode }) {
   const items: PortalNavItem[] = [
     { href: "/", label: dict.nav.home, icon: "home" },
     { href: "/policies", label: dict.nav.policies, icon: "policy" },
@@ -42,19 +33,9 @@ export function Shell({
             menuLabel={dict.nav.menu}
             navLabel={dict.nav.primary}
           />
-          <p className="hidden text-sm text-muted-foreground md:block">{dict.header.place}</p>
-          <div className="ml-auto">
-            <Suspense fallback={<div className="h-9 w-28" />}>
-              <LanguageSwitcher
-                locale={locale}
-                groupLabel={dict.language.group}
-                portugueseLabel={dict.language.pt}
-                chineseLabel={dict.language.zh}
-              />
-            </Suspense>
-          </div>
+          <p className="text-sm text-muted-foreground">{dict.header.place}</p>
         </header>
-        <main id="conteudo" className="flex-1 px-4 py-6 md:px-8 md:py-8">
+        <main id="content" className="flex-1 px-4 py-6 md:px-8 md:py-8">
           {children}
         </main>
         <footer className="border-t border-border px-4 py-4 text-xs leading-5 text-muted-foreground md:px-8">

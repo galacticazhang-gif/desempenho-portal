@@ -13,16 +13,20 @@ CREATE TABLE IF NOT EXISTS documents (
   kind TEXT NOT NULL CHECK (kind IN ('policy', 'performance')),
   title_pt TEXT NOT NULL,
   title_zh TEXT NOT NULL DEFAULT '',
+  title_en TEXT NOT NULL DEFAULT '',
   body_pt TEXT NOT NULL,
   body_zh TEXT NOT NULL DEFAULT '',
+  body_en TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL CHECK (status IN ('draft', 'published', 'archived')),
   version INTEGER NOT NULL,
   sample INTEGER NOT NULL DEFAULT 0,
   author_pt TEXT NOT NULL DEFAULT '',
   author_zh TEXT NOT NULL DEFAULT '',
+  author_en TEXT NOT NULL DEFAULT '',
   effective_date TEXT,
   period_pt TEXT,
   period_zh TEXT,
+  period_en TEXT,
   period_date TEXT,
   search_text TEXT NOT NULL DEFAULT '',
   content_hash TEXT NOT NULL,
@@ -113,9 +117,18 @@ function relaxLegacyComments(db: DatabaseSync): void {
   db.exec("PRAGMA foreign_keys = ON");
 }
 
+function addColumn(db: DatabaseSync, table: string, name: string, definition: string): void {
+  if (tableColumns(db, table).includes(name)) return;
+  db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${definition}`);
+}
+
 export function migrate(db: DatabaseSync): void {
   db.exec(SCHEMA);
   relaxLegacyComments(db);
+  addColumn(db, "documents", "title_en", "TEXT NOT NULL DEFAULT ''");
+  addColumn(db, "documents", "body_en", "TEXT NOT NULL DEFAULT ''");
+  addColumn(db, "documents", "author_en", "TEXT NOT NULL DEFAULT ''");
+  addColumn(db, "documents", "period_en", "TEXT");
   db.exec("DROP TABLE IF EXISTS sessions");
   db.exec("DROP TABLE IF EXISTS users");
 }

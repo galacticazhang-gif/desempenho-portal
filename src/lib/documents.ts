@@ -17,16 +17,20 @@ type DocumentRow = {
   kind: string;
   title_pt: string;
   title_zh: string;
+  title_en: string;
   body_pt: string;
   body_zh: string;
+  body_en: string;
   status: string;
   version: number;
   sample: number;
   author_pt: string;
   author_zh: string;
+  author_en: string;
   effective_date: string | null;
   period_pt: string | null;
   period_zh: string | null;
+  period_en: string | null;
   period_date: string | null;
   created_at: string;
   updated_at: string;
@@ -72,16 +76,20 @@ function toRecord(row: DocumentRow, roles: TargetRole[]): DocumentRecord | null 
     kind: row.kind,
     titlePt: row.title_pt,
     titleZh: row.title_zh,
+    titleEn: row.title_en,
     bodyPt: row.body_pt,
     bodyZh: row.body_zh,
+    bodyEn: row.body_en,
     status: row.status,
     version: row.version,
     sample: row.sample === 1,
     authorPt: row.author_pt,
     authorZh: row.author_zh,
+    authorEn: row.author_en,
     effectiveDate: row.effective_date,
     periodPt: row.period_pt,
     periodZh: row.period_zh,
+    periodEn: row.period_en,
     periodDate: row.period_date,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -97,16 +105,20 @@ function toParsed(doc: DocumentRecord, status: Status): Omit<ParsedDocument, "so
     kind: doc.kind,
     titlePt: doc.titlePt,
     titleZh: doc.titleZh,
+    titleEn: doc.titleEn,
     bodyPt: doc.bodyPt,
     bodyZh: doc.bodyZh,
+    bodyEn: doc.bodyEn,
     status,
     roles: doc.roles,
     sample: doc.sample,
     authorPt: doc.authorPt,
     authorZh: doc.authorZh,
+    authorEn: doc.authorEn,
     effectiveDate: doc.effectiveDate,
     periodPt: doc.periodPt,
     periodZh: doc.periodZh,
+    periodEn: doc.periodEn,
     periodDate: doc.periodDate,
   };
 }
@@ -141,10 +153,10 @@ export function listDocuments(filters: DocumentFilters, db?: DatabaseSync): Docu
 
   const rows = conn
     .prepare(
-      `SELECT d.slug, d.kind, d.title_pt, d.title_zh, d.body_pt, d.body_zh, d.status,
-              d.version, d.sample, d.author_pt, d.author_zh, d.effective_date, d.period_pt,
-              d.period_zh, d.period_date, d.created_at, d.updated_at, d.published_at,
-              d.content_hash,
+      `SELECT d.slug, d.kind, d.title_pt, d.title_zh, d.title_en, d.body_pt, d.body_zh,
+              d.body_en, d.status, d.version, d.sample, d.author_pt, d.author_zh, d.author_en,
+              d.effective_date, d.period_pt, d.period_zh, d.period_en, d.period_date,
+              d.created_at, d.updated_at, d.published_at, d.content_hash,
               (
                 SELECT COUNT(*) FROM comments c
                 WHERE c.subject_slug = d.slug AND (? = 1 OR c.hidden = 0)
@@ -171,10 +183,10 @@ export function getDocument(slug: string, db?: DatabaseSync): DocumentRecord | n
   const conn = database(db);
   const row = conn
     .prepare(
-      `SELECT d.slug, d.kind, d.title_pt, d.title_zh, d.body_pt, d.body_zh, d.status,
-              d.version, d.sample, d.author_pt, d.author_zh, d.effective_date, d.period_pt,
-              d.period_zh, d.period_date, d.created_at, d.updated_at, d.published_at,
-              d.content_hash,
+      `SELECT d.slug, d.kind, d.title_pt, d.title_zh, d.title_en, d.body_pt, d.body_zh,
+              d.body_en, d.status, d.version, d.sample, d.author_pt, d.author_zh, d.author_en,
+              d.effective_date, d.period_pt, d.period_zh, d.period_en, d.period_date,
+              d.created_at, d.updated_at, d.published_at, d.content_hash,
               (
                 SELECT COUNT(*) FROM comments c WHERE c.subject_slug = d.slug
               ) AS comment_count

@@ -1,11 +1,10 @@
 import { DocumentListPage } from "@/components/document-list-page";
 import { getDictionary } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
 
 export const instant = false;
 
 export async function generateMetadata() {
-  const dict = getDictionary(await getLocale());
+  const dict = getDictionary();
   return { title: { absolute: `${dict.meta.performance} · ${dict.appName}` } };
 }
 

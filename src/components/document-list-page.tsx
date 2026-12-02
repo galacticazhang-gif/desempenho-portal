@@ -7,7 +7,6 @@ import { TARGET_ROLES, isTargetRole, listPath, type DocumentKind } from "@/lib/d
 import { listDocuments } from "@/lib/documents";
 import { resultCountLabel } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
-import { getLocale } from "@/lib/locale";
 
 function one(value: string | string[] | undefined): string {
   if (Array.isArray(value)) return value[0] ?? "";
@@ -21,8 +20,7 @@ export async function DocumentListPage({
   kind: DocumentKind;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const locale = await getLocale();
-  const dict = getDictionary(locale);
+  const dict = getDictionary();
   const params = await searchParams;
   const query = one(params.q).trim().slice(0, 120);
   const roleValue = one(params.role);
@@ -80,7 +78,7 @@ export async function DocumentListPage({
       </form>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          {resultCountLabel(locale, kind, documents.length)}
+          {resultCountLabel(kind, documents.length)}
         </p>
         <div className="flex flex-wrap items-center gap-3 text-sm">
           {filtered ? (
@@ -97,7 +95,7 @@ export async function DocumentListPage({
       ) : (
         <div className="grid gap-3">
           {documents.map((doc) => (
-            <DocumentCard key={doc.slug} doc={doc} locale={locale} dict={dict} />
+            <DocumentCard key={doc.slug} doc={doc} dict={dict} />
           ))}
         </div>
       )}

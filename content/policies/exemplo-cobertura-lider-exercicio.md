@@ -2,6 +2,7 @@
 slug: exemplo-cobertura-lider-exercicio
 title_pt: "Cobertura do líder em exercício"
 title_zh: "代理领导的覆盖安排"
+title_en: "Acting Leader coverage"
 status: published
 roles:
   - acting_leader
@@ -9,6 +10,7 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 effective_date: "2026-03-01"
 ---
 
@@ -53,3 +55,25 @@ No regresso, os dois percorrem o registo juntos. O líder titular retoma a respo
 ## 交回时
 
 领导回来后，两人一起过一遍记录。原领导收回责任。尚未决定的事项进入本期回顾，而不是只留在覆盖者的记忆里。
+
+:::en
+
+**Example.** Demonstration text for the portal. This is not Angolan labor law and it is not an official policy.
+
+## What this example is for
+
+When a Leader is away, the Acting Leader needs to know what they can decide and what they must escalate. This example is a handover list, not a new job.
+
+## Before the absence
+
+- The Leader writes down the period, the goals still open, and the decisions already made.
+- They name two or three situations the Acting Leader should escalate to the Supervisor or the Senior Leader.
+- The team is told who is covering and until which date.
+
+## During coverage
+
+The Acting Leader keeps the routine already agreed: a goal check, coaching if it is part of the role, and a short record of decisions. They do not open a new plan for the quarter unless there is an immediate risk to work already underway.
+
+## Handing it back
+
+When the Leader returns, the two of them walk through the record together. The Leader takes responsibility back. Anything still undecided goes into the period review. It does not stay only in the memory of the person who covered.

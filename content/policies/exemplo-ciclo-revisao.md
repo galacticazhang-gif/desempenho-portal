@@ -2,6 +2,7 @@
 slug: exemplo-ciclo-revisao
 title_pt: "Ciclo de revisão de desempenho"
 title_zh: "绩效回顾周期"
+title_en: "Performance review cycle"
 status: published
 roles:
   - supervisor
@@ -11,6 +12,7 @@ roles:
 sample: true
 author_pt: "Equipa de exemplo"
 author_zh: "示例团队"
+author_en: "Example team"
 effective_date: "2026-01-06"
 ---
 
@@ -55,3 +57,25 @@ Não define prémios, não importa escalas legais e não apresenta estes passos 
 ## 本示例不做的事
 
 不规定奖金，不引入法定等级，也不把这些步骤说成外部义务。它只是一种内部方式，让打开季度的同一批人把季度收好。
+
+:::en
+
+**Example.** Demonstration text for the portal. This is not Angolan labor law and it is not an official policy.
+
+## What this example is for
+
+This example puts the four local leadership roles on one review calendar. The review looks at the quarter's goals and at the quality of follow-up. It is not a surprise rating on the last day.
+
+## Demonstration calendar
+
+| When | Who prepares | What gets agreed |
+| --- | --- | --- |
+| Week 1 | Leader and Acting Leader | Goals for the period, and what is left out |
+| Mid-period | Supervisor | What is stuck, and what support is missing |
+| Final week | Senior Leader | A shared reading: continue, adjust, or close |
+
+The Acting Leader joins the review for the period they covered. They do not rewrite old goals. They record what they decided during coverage and what they hand back to the Leader.
+
+## What this example does not do
+
+It does not define bonuses, import legal scales, or present these steps as an external obligation. It is an internal way to close the quarter with the same people who opened it.

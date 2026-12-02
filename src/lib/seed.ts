@@ -2,7 +2,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { countValue, openAppDatabase } from "@/lib/db";
 import { defaultContentFolders, importFromFolders } from "@/lib/import-content";
 
-const SAMPLE_FLAG = "sample_comments_v2";
+const SAMPLE_FLAG = "sample_comments_en_v1";
 
 function insertComment(
   db: DatabaseSync,
@@ -19,7 +19,12 @@ function insertComment(
   const exists = db.prepare("SELECT slug FROM documents WHERE slug = ?").get(comment.slug);
   if (!exists) return;
   const already = db.prepare("SELECT id FROM comments WHERE id = ?").get(comment.id);
-  if (already) return;
+  if (already) {
+    db.prepare(
+      `UPDATE comments SET author_name = ?, body = ?, updated_at = ? WHERE id = ?`,
+    ).run(comment.authorName, comment.body, comment.createdAt, comment.id);
+    return;
+  }
   db.prepare(
     `INSERT INTO comments (id, subject_slug, author_name, parent_id, body, hidden, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -44,7 +49,7 @@ export function seedSampleComments(db: DatabaseSync): void {
     slug: "exemplo-objetivos-trimestrais",
     authorName: "Lúcia Gomes",
     parentId: null,
-    body: "Exemplo: o alinhamento com o líder sénior, antes de partilhar as metas com a equipa, evita surpresas na revisão. Podemos juntar um modelo de meta na próxima versão importada?",
+    body: "Example: agreeing the goals with the senior leader before sharing them with the team avoids surprises at the review. Can we add a goal template in the next imported version?",
     hidden: false,
     createdAt: "2026-03-18T09:30:00.000Z",
   });
@@ -53,7 +58,7 @@ export function seedSampleComments(db: DatabaseSync): void {
     slug: "exemplo-objetivos-trimestrais",
     authorName: "Carlos Pinto",
     parentId: "cmt_sample_policy_root",
-    body: "Exemplo: sim. O modelo entra no texto importado. O portal não é o sítio onde se edita o corpo da política.",
+    body: "Example: yes. The template belongs in the imported text. The portal is not where the policy body is edited.",
     hidden: false,
     createdAt: "2026-03-18T11:05:00.000Z",
   });
@@ -62,7 +67,7 @@ export function seedSampleComments(db: DatabaseSync): void {
     slug: "exemplo-resultados-2026-t1",
     authorName: "Lúcia Gomes",
     parentId: null,
-    body: "示例：本季度数字已标明为示例，阅读时不会把它当成正式业绩。",
+    body: "Example: the figures for this quarter are labeled as an example, so they should not be read as official results.",
     hidden: false,
     createdAt: "2026-04-08T10:00:00.000Z",
   });
@@ -71,7 +76,7 @@ export function seedSampleComments(db: DatabaseSync): void {
     slug: "exemplo-resultados-2026-t1",
     authorName: "Carlos Pinto",
     parentId: "cmt_sample_perf_root",
-    body: "Exemplo: confirmado. Quando chegar conteúdo real, a importação substitui este texto e os comentários mantêm-se.",
+    body: "Example: confirmed. When real content arrives, import replaces this text and the comments stay.",
     hidden: false,
     createdAt: "2026-04-08T10:20:00.000Z",
   });

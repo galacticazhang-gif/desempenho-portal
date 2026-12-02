@@ -5,7 +5,7 @@ import { contentHash, ContentParseError, parseContentFile } from "@/lib/content-
 import { withTransaction } from "@/lib/db";
 import type { DocumentKind, TargetRole } from "@/lib/domain";
 import { fold } from "@/lib/format";
-import { dictionaries } from "@/lib/i18n";
+import { dictionary } from "@/lib/i18n";
 import type { ParsedDocument } from "@/lib/types";
 
 export type ImportFolders = {
@@ -65,19 +65,19 @@ function listMarkdown(dir: string): string[] {
 }
 
 export function buildSearchText(doc: Omit<ParsedDocument, "sourceFile">): string {
-  const roleWords = doc.roles.flatMap((role) => [
-    role,
-    dictionaries.pt.roles[role],
-    dictionaries.zh.roles[role],
-  ]);
+  const roleWords = doc.roles.flatMap((role) => [role, dictionary.roles[role]]);
   return fold(
     [
+      doc.titleEn,
       doc.titlePt,
       doc.titleZh,
+      doc.bodyEn,
       doc.bodyPt,
       doc.bodyZh,
+      doc.authorEn,
       doc.authorPt,
       doc.authorZh,
+      doc.periodEn ?? "",
       doc.periodPt ?? "",
       doc.periodZh ?? "",
       doc.effectiveDate ?? "",
@@ -164,17 +164,17 @@ export function importFromFolders(db: DatabaseSync, folders: ImportFolders): Imp
   withTransaction(db, () => {
     const insert = db.prepare(
       `INSERT INTO documents (
-        slug, kind, title_pt, title_zh, body_pt, body_zh, status, version, sample,
-        author_pt, author_zh, effective_date, period_pt, period_zh, period_date,
-        search_text, content_hash, created_at, updated_at, published_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        slug, kind, title_pt, title_zh, title_en, body_pt, body_zh, body_en, status, version,
+        sample, author_pt, author_zh, author_en, effective_date, period_pt, period_zh, period_en,
+        period_date, search_text, content_hash, created_at, updated_at, published_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
     const update = db.prepare(
       `UPDATE documents SET
-        title_pt = ?, title_zh = ?, body_pt = ?, body_zh = ?, status = ?, version = ?,
-        sample = ?, author_pt = ?, author_zh = ?, effective_date = ?, period_pt = ?,
-        period_zh = ?, period_date = ?, search_text = ?, content_hash = ?,
-        updated_at = ?, published_at = ?
+        title_pt = ?, title_zh = ?, title_en = ?, body_pt = ?, body_zh = ?, body_en = ?,
+        status = ?, version = ?, sample = ?, author_pt = ?, author_zh = ?, author_en = ?,
+        effective_date = ?, period_pt = ?, period_zh = ?, period_en = ?, period_date = ?,
+        search_text = ?, content_hash = ?, updated_at = ?, published_at = ?
        WHERE slug = ?`,
     );
 
@@ -208,16 +208,20 @@ export function importFromFolders(db: DatabaseSync, folders: ImportFolders): Imp
           doc.kind,
           doc.titlePt,
           doc.titleZh,
+          doc.titleEn,
           doc.bodyPt,
           doc.bodyZh,
+          doc.bodyEn,
           doc.status,
           version,
           doc.sample ? 1 : 0,
           doc.authorPt,
           doc.authorZh,
+          doc.authorEn,
           doc.effectiveDate,
           doc.periodPt,
           doc.periodZh,
+          doc.periodEn,
           doc.periodDate,
           search,
           hash,
@@ -229,16 +233,20 @@ export function importFromFolders(db: DatabaseSync, folders: ImportFolders): Imp
         update.run(
           doc.titlePt,
           doc.titleZh,
+          doc.titleEn,
           doc.bodyPt,
           doc.bodyZh,
+          doc.bodyEn,
           doc.status,
           version,
           doc.sample ? 1 : 0,
           doc.authorPt,
           doc.authorZh,
+          doc.authorEn,
           doc.effectiveDate,
           doc.periodPt,
           doc.periodZh,
+          doc.periodEn,
           doc.periodDate,
           search,
           hash,
